@@ -1,7 +1,7 @@
 ---
 title: Software Proposal
 ---
-# Software Proposal
+# Software
 #### Inertial Measurement Board -
 
 `SPI`: Inertial Measurement Unit requires SPI to communicate the MCU<br>
