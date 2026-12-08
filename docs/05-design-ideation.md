@@ -175,3 +175,32 @@ To generate ideas, we used the internet and the articles provided so that we cou
 Features were partitioned into the groups of Service, Appearance, Performance, Assembly, Control, and Rigidity. These groups were chosen because they appeared the most in user feedback on the product adjacent to our project. Users constantly leave reviews on these topics, either complimenting or complaining about shipping times, ease of assembly, durability, or user input. Since these were the most common, we believed that they deserved their own categories for the brainstorming process. By grouping them into these categories, we were, more effectively, able to compare ideas with each other and create possible features into a product.
 
 Ideas were ranked based on the audience we were targeting, the prevalence of a complaint or need vocalized by customers, and the feasibility of being able to accomplish each feature. Finally, we synthesized possible aligning features together to form products that could achieve the main goal of a self-stabilizing table.
+
+
+## Final Design Selection
+
+### How the Final Concept Was Chosen
+
+After creating the three product concepts, our team compared them against the user needs we found during benchmarking and against what we could realistically build in one semester. Each team member was responsible for one subsystem board built around a PIC18F57Q43 Curiosity Nano, so the final design had to divide cleanly into three boards that could each be designed, fabricated, and tested on their own.
+
+Instead of selecting one concept as-is, we combined the strongest ideas from all three, focusing on the **Sensing & Control Systems** theme, which ranked highest in feasibility and is at the core of every concept:
+
+* **From Concept 2 (Heavy-Duty Hydraulic Table):** sensor fusion. In place of a pressure sensor, the final design pairs an Inertial Measurement Unit (accelerometer and gyroscope) for tilt and motion with a distance sensor for height above the ground.
+* **From Concept 3 (Portable Emergency Response Table):** electric linear actuators instead of hydraulics. This removes the fluid-leak risk identified in the ideation table and is much simpler to control from a microcontroller.
+* **From Concept 1 (Tripod Retractable Base):** independent leveling. Each leg's actuator is commanded separately from the sensor data.
+
+The decision was made as a team by scoring the features on value and feasibility (Step Three), keeping the ones that met the core user need of "maintaining a level surface with minimal user input," and setting aside features that did not fit our scope, timeline, or budget.
+
+### How the Final Design Differs from the Concepts
+
+The final prototype is a proof of concept for the electronics and control system, not a full table. The main differences are:
+
+1. **No mechanical frame was built.** Features such as lead-screws, shock absorbers, pinch protection, transport locks, and surface coatings were part of the ideation, but they are outside the scope of an embedded systems class. The project focused on sensing, communication, and actuation control.
+2. **The actuator was replaced with LEDs.** The 12 V linear actuators we considered need more voltage and current than our FAN8100N motor driver can supply. The final actuation board uses two LEDs, one for each direction, to show the forward and reverse commands an actuator would receive. The drive circuit stays the same, so a real actuator can be added in a future version.
+3. **Communication was simplified.** The boards send commands to each other over two plain digital lines (CW and CCW) instead of a more complex message protocol. This made the system easier to test and debug.
+4. **The user interface was reduced.** In place of a slider switch or touchscreen, each board has debug LEDs and push buttons for testing and status.
+
+### What We Learned Since the Initial Submission
+
+While building the prototype, we found that component compatibility was a larger constraint than we expected during ideation. The motor driver's voltage and current limits ruled out most commercial linear actuators. A production version would need a higher-rated driver and power supply, which matches the "durable" and "maintains performance over time" user needs from our original list.
+
